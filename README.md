@@ -35,4 +35,22 @@ This is a static HTML/CSS project with existing browser scripts; no build step o
 
 ## Visual theme
 
-The shared navy and teal theme lives in `assets/css/theme.css`; the roadmap chooser uses `assets/css/index.css`. `assets/js/theme.js` adds scroll reveals, reading progress, and back-to-top navigation. Animations respect reduced-motion preferences. All pages work without a build step.
+The shared navy and teal theme lives in `assets/css/theme.css`; the roadmap chooser uses `assets/css/landing.css`. `assets/js/theme.js` adds scroll reveals, reading progress, and back-to-top navigation. Animations respect reduced-motion preferences. All pages work without a build step.
+
+## Deploy under /roadmap/
+
+Build the upload package from the current source:
+
+```sh
+python3 scripts/package_site.py
+```
+
+This creates `dist/roadmap/` and `roadmap-deploy.zip`. Upload the generated `roadmap/` folder into your website's document root, or extract the ZIP there. The resulting entry point is `/roadmap/index.html`. Do not extract it inside an existing `roadmap/` folder, which would create `/roadmap/roadmap/`.
+
+The package includes every local stylesheet and script with a content-based filename. HTML references are rewritten to those names so updated releases cannot reuse older cached assets. Rebuild and upload the entire package after changes, including its `assets/` directory. The landing page uses `assets/css/landing.css` in source to distinguish it from the roadmap overview stylesheets.
+
+## Shared assets and cleanup
+
+Repeated roadmap layouts live in the shared `level-navigation.css`, `level-layout.css`, `supplement-layout.css`, and `accelerated-layout.css` stylesheets. Common roadmap behavior lives in `assets/js/roadmap.js`. Their original load order is preserved.
+
+The packager follows local HTML and CSS references and includes only reachable files. Finder metadata, source scripts, documentation, and unused assets are excluded from the deployment ZIP. Rebuilding replaces the previous `dist/roadmap/` output, removing obsolete versioned assets.
