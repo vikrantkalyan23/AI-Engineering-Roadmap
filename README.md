@@ -32,3 +32,7 @@ assets/
 ```
 
 This is a static HTML/CSS project with existing browser scripts; no build step or package installation is required. External learning resources remain linked. Google Fonts requires an internet connection; system fonts provide a fallback.
+
+## Visual theme
+
+The shared navy and teal theme lives in `assets/css/theme.css`; the roadmap chooser uses `assets/css/index.css`. `assets/js/theme.js` adds scroll reveals, reading progress, and back-to-top navigation. Animations respect reduced-motion preferences. All pages work without a build step.
