@@ -1,23 +1,34 @@
-# AI Engineering Roadmap
+# AI Engineering Roadmaps
 
-A 16-level learning roadmap covering software engineering, LLMs, agents, production systems, and interview preparation.
+Two learning paths covering AI engineering:
 
-## Browse the roadmap
+- **[Full roadmap](full/index.html)**: 16 levels, from software engineering fundamentals to production systems and interview preparation.
+- **[Accelerated roadmap](accelerated/index.html)**: a 100-day path with six modules, projects, and interview preparation.
 
-Open `index.html` in your browser, or serve the project locally:
+## Browse locally
+
+Open `index.html` in your browser, or run:
 
 ```sh
 python3 -m http.server 8000
 ```
 
-Then visit <http://localhost:8000>.
+Visit <http://localhost:8000> to choose a roadmap. Each version has its own overview, with links between versions and local navigation throughout.
 
 ## Project structure
 
-- `index.html` — entry point with links to all 16 levels.
-- `levels/` — numbered pages with descriptive filenames, ordered from level 00 to 15.
-- `assets/css/` — shared stylesheets, with identical copies consolidated.
+```text
+index.html                 Roadmap chooser
+full/
+  index.html               Full roadmap overview
+  levels/                  Levels 00–15
+accelerated/
+  index.html               100-day roadmap overview
+  modules/                 Modules 01–06
+  projects.html            Accelerated projects
+  interview-prep.html      Accelerated interview preparation
+assets/
+  css/                     Shared, deduplicated stylesheets
+```
 
-Level navigation and roadmap links point to local pages. The pages retain their learning content and general external resources. Fonts use external Google Fonts resources and fall back to system fonts when unavailable.
-
-This is a static HTML/CSS project; no build step or package installation is required.
+This is a static HTML/CSS project with existing browser scripts; no build step or package installation is required. External learning resources remain linked. Google Fonts requires an internet connection; system fonts provide a fallback.
