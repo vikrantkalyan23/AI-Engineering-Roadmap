@@ -1,0 +1,8 @@
+body { margin: 0; background: #f8fafc; color: #172033; font: 1rem/1.6 system-ui, sans-serif; }
+main { max-width: 56rem; margin: 3rem auto; padding: 0 1.5rem; }
+h1 { line-height: 1.2; }
+ol { padding-left: 1.8rem; }
+li { padding: .6rem .3rem; }
+a { color: #214fbe; text-underline-offset: .2em; }
+a:hover { color: #10285f; }
+a:focus-visible { outline: 3px solid #214fbe; outline-offset: 4px; }
